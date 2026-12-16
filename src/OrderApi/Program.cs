@@ -31,8 +31,9 @@ app.MapGet("/weatherforecast", () =>
         .ToArray();
     return forecast;
 })
-.WithName("GetWeatherForecast");
+.WithName("GetWeatherForecast");    
 app.MapGet("/health", () => Results.Ok(new { status = "Healthy" }));
+app.MapGet("/orders", () => new[] { new { Id = 1, Item = "Laptop" }, new { Id = 2, Item = "Mouse" } });
 app.Run();
 
 record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
