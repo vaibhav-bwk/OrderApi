@@ -37,7 +37,7 @@ app.MapGet("/orders", () => new[] { new { Id = 1, Item = "Laptop" }, new { Id = 
 
 app.MapGet("/version", () => new { Version = "2.0.0" });
 app.MapGet("/orders/{id:int}", (int id) =>
-    id is 1 or 2 ? Results.Ok(new { Id = id }) : Results.NotFound());
+    id is >= 1 and <= 2 ? Results.Ok(new { Id = id }) : Results.NotFound());
 app.Run();
 
 record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
